@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yasmin Khalil - Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://formspree.io/f/xnjwjneg"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&amp;family=Patrick+Hand&amp;family=Kalam:wght@300;400;700&amp;family=Shadows+Into+Light&amp;display=swap" rel="stylesheet">
+  <style>
+html, body { height: 100%; margin: 0; }
+.notebook-lines { background-image: repeating-linear-gradient( transparent, transparent 31px, #e8d5c4 31px, #e8d5c4 32px ); background-size: 100% 32px; }
+.notebook-lines-blue { background-image: repeating-linear-gradient( transparent, transparent 31px, #b8d4e8 31px, #b8d4e8 32px ); }
+.margin-line { border-left: 2px solid #e88b8b; margin-left: 60px; padding-left: 16px; }
+.spiral-holes::before { content: ''; position: absolute; left: 28px; top: 0; bottom: 0; width: 4px; background: repeating-linear-gradient( to bottom, transparent 0px, transparent 20px, #888 20px, #888 36px, transparent 36px, transparent 48px ); z-index: 2; }
+.tape { position: relative; }
+.tape::before { content: ''; position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(-2deg); width: 80px; height: 24px; background: rgba(255, 228, 140, 0.7); border: 1px solid rgba(200, 180, 100, 0.3); z-index: 3; }
+.tape-left::before { left: 20%; transform: rotate(-5deg); }
+.tape-right::before { left: 80%; transform: rotate(3deg); }
+.sticky-note { box-shadow: 2px 3px 8px rgba(0,0,0,0.15), inset 0 -2px 3px rgba(0,0,0,0.05); transform: rotate(-1deg); position: relative; }
+.sticky-note::after { content: ''; position: absolute; bottom: 0; right: 0; width: 20px; height: 20px; background: linear-gradient(135deg, transparent 50%, rgba(0,0,0,0.06) 50%); }
+.paper-shadow { box-shadow: 0 4px 12px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.08), 4px 4px 0 #d4c5b0; }
+.doodle-underline { text-decoration: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='12' viewBox='0 0 200 12'%3E%3Cpath d='M2 8 Q50 2 100 7 Q150 12 198 4' stroke='%23FF6B6B' stroke-width='2.5' fill='none'/%3E%3C/svg%3E"); background-repeat: repeat-x; background-position: bottom; background-size: 200px 12px; padding-bottom: 8px; }
+.highlight-yellow { background: linear-gradient(180deg, transparent 55%, #ffe066 55%, #ffe066 90%, transparent 90%); padding: 0 4px; }
+.highlight-pink { background: linear-gradient(180deg, transparent 55%, #ffb3d9 55%, #ffb3d9 90%, transparent 90%); padding: 0 4px; }
+.highlight-green { background: linear-gradient(180deg, transparent 55%, #a8e6a1 55%, #a8e6a1 90%, transparent 90%); padding: 0 4px; }
+.tab-bookmark { width: 40px; height: 80px; position: absolute; right: -10px; writing-mode: vertical-rl; display: flex; align-items: center; justify-content: center; font-family: 'Patrick Hand', cursive; font-size: 11px; color: white; z-index: 10; border-radius: 0 6px 6px 0; box-shadow: 2px 2px 4px rgba(0,0,0,0.15); cursor: pointer; transition: transform 0.2s, width 0.2s; }
+.tab-bookmark:hover { width: 50px; }
+.polaroid { background: white; padding: 8px 8px 36px; box-shadow: 3px 4px 10px rgba(0,0,0,0.18); }
+.sticker { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; box-shadow: 2px 2px 6px rgba(0,0,0,0.12); font-size: 1.5rem; transform: rotate(-8deg); }
+.page-curl::after { content: ''; position: absolute; bottom: 0; right: 0; width: 40px; height: 40px; background: linear-gradient(135deg, transparent 40%, #e8ddd0 40%, #d4c5b0); border-radius: 0 0 0 8px; }
+.sketchy-border { border: 2px solid #555; border-radius: 255px 15px 225px 15px/15px 225px 15px 255px; }
+@keyframes wiggle { 0%,100%{transform:rotate(-2deg)} 50%{transform:rotate(2deg)} }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+@keyframes draw { from{stroke-dashoffset:400} to{stroke-dashoffset:0} }
+@keyframes fadeSlideUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+.wiggle { animation: wiggle 3s ease-in-out infinite; }
+.float-anim { animation: float 4s ease-in-out infinite; }
+.draw-anim { stroke-dasharray: 400; animation: draw 2s ease forwards; }
+.fade-in { animation: fadeSlideUp 0.8s ease forwards; }
+.notebook-page { position: relative; clear: both; min-height: 100vh; overflow-x: hidden; }
+.nav-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #666; cursor: pointer; transition: all 0.3s; }
+.nav-dot.active { background: #FF6B6B; border-color: #FF6B6B; transform: scale(1.3); }
+.scrapbook-item { transition: transform 0.3s; }
+.scrapbook-item:hover { transform: scale(1.03) rotate(0deg) !important; z-index: 10; }
+.service-card { border: 2.5px solid; border-radius: 255px 15px 225px 15px/15px 225px 15px 255px; transition: transform 0.3s, box-shadow 0.3s; }
+.service-card:hover { transform: translateY(-4px) rotate(0deg); box-shadow: 4px 6px 16px rgba(0,0,0,0.15); }
+@media (max-width: 768px) { .spiral-holes::before { left: 12px; } .margin-line { margin-left: 30px; padding-left: 10px; } .tab-bookmark { width: 30px; height: 60px; font-size: 9px; right: -5px; } }
+.paper-bg { background: #faf5ee; }
+.paper-grid { background-image: linear-gradient(rgba(180, 160, 140, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(180, 160, 140, 0.08) 1px, transparent 1px); background-size: 20px 20px; }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #f5ede3; }
+::-webkit-scrollbar-thumb { background: #d4c0a8; border-radius: 4px; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+<body class="h-full" style="font-family: 'Patrick Hand', cursive;">
+<div id="app-wrapper" class="w-full h-full overflow-auto" style="background: #e8ddd0;">
+
+  <nav id="side-tabs" class="fixed right-0 top-1/2 z-50 flex flex-col gap-2" style="transform: translateY(-50%);">
+    <div class="tab-bookmark" style="background:#FF6B6B; top:0;" onclick="scrollToSection('cover')">Cover</div>
+    <div class="tab-bookmark" style="background:#4ECDC4; top:90px;" onclick="scrollToSection('about')">About</div>
+    <div class="tab-bookmark" style="background:#FFB347; top:180px;" onclick="scrollToSection('work')">Work</div>
+    <div class="tab-bookmark" style="background:#A78BFA; top:270px;" onclick="scrollToSection('services')">Services</div>
+    <div class="tab-bookmark" style="background:#F472B6; top:360px;" onclick="scrollToSection('contact')">Contact</div>
+  </nav>
+
+  <!-- COVER PAGE -->
+  <section id="cover" class="notebook-page w-full flex items-center justify-center relative overflow-hidden" style="min-height:100%; background: linear-gradient(135deg, #FF6B6B 0%, #ee5a6f 30%, #c44569 60%, #8B5CF6 100%);">
+    <svg class="absolute top-8 left-8 opacity-20" width="120" height="120" viewbox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="white" stroke-width="2" stroke-dasharray="8,6" class="draw-anim"/><circle cx="60" cy="60" r="35" fill="none" stroke="white" stroke-width="1.5" stroke-dasharray="5,5"/></svg>
+    <svg class="absolute bottom-12 right-16 opacity-20" width="100" height="100" viewbox="0 0 100 100"><polygon points="50,5 61,40 98,40 68,62 79,97 50,75 21,97 32,62 2,40 39,40" fill="none" stroke="white" stroke-width="2" class="draw-anim"/></svg>
+    <svg class="absolute top-1/4 right-1/4 opacity-10" width="80" height="80" viewbox="0 0 80 80"><rect x="10" y="10" width="60" height="60" rx="8" fill="none" stroke="white" stroke-width="2" stroke-dasharray="6,4" transform="rotate(15 40 40)"/></svg>
+    <div class="sticker absolute top-16 right-24 w-14 h-14 bg-yellow-300 float-anim" style="animation-delay: 0.5s;">✨</div>
+    <div class="sticker absolute bottom-20 left-20 w-12 h-12 bg-pink-300 float-anim" style="animation-delay: 1s;">🎨</div>
+    <div class="sticker absolute top-1/3 left-16 w-10 h-10 bg-green-300 float-anim" style="animation-delay: 1.5s;">💡</div>
+    <div class="relative text-center px-6 fade-in">
+      <div class="relative inline-block">
+        <div class="bg-white rounded-lg p-8 md:p-14 paper-shadow relative" style="border: 3px solid #444; border-radius: 255px 15px 225px 15px/15px 225px 15px 255px; max-width: 500px;">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-24 h-5 rounded-sm" style="background: rgba(255,228,140,0.8); transform: translateX(-50%) rotate(-1deg);"></div>
+          <p class="text-sm tracking-widest uppercase mb-3" style="font-family:'Kalam',cursive; color:#888;">The Creative Notebook of</p>
+          <h1 id="cover-name" class="text-5xl md:text-7xl font-bold mb-3" style="font-family:'Caveat',cursive; color:#333;">Yasmin Khalil</h1>
+          <svg width="260" height="14" viewbox="0 0 260 14" class="mx-auto mb-4"><path d="M5 9 Q65 2 130 8 Q195 14 255 5" stroke="#FF6B6B" stroke-width="2.5" fill="none" class="draw-anim"/></svg>
+          <p id="cover-tagline" class="text-xl md:text-2xl" style="font-family:'Kalam',cursive; color:#666;">Graphic & Motion Graphic Designer</p>
+          <div class="flex justify-center gap-4 mt-5 text-2xl"><span class="wiggle" style="animation-delay:0s;">🖌️</span><span class="wiggle" style="animation-delay:0.3s;">✏️</span><span class="wiggle" style="animation-delay:0.6s;">📐</span><span class="wiggle" style="animation-delay:0.9s;">🎯</span></div>
+        </div>
+      </div>
+      <div class="mt-10 flex flex-col items-center gap-1 opacity-60"><p style="font-family:'Kalam',cursive; font-size: 14px; color: white;">flip the page ↓</p><svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="white" stroke-width="2" class="float-anim"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+    </div>
+  </section>
+
+  <!-- ABOUT PAGE -->
+  <section id="about" class="notebook-page w-full relative paper-bg" style="min-height:100%;">
+    <div class="spiral-holes absolute inset-0 pointer-events-none"></div>
+    <div class="margin-line notebook-lines py-12 md:py-16 pr-4 md:pr-12">
+      <div class="mb-8 fade-in"><span class="text-xs tracking-widest uppercase" style="color:#aaa; font-family:'Kalam',cursive;">Page 01</span>
+        <h2 class="text-4xl md:text-5xl font-bold" style="font-family:'Caveat',cursive; color:#333;"><span class="highlight-yellow">About Me</span> 📝</h2>
+        <svg width="180" height="10" viewbox="0 0 180 10" class="mt-1"><path d="M2 6Q45 2 90 7Q135 11 178 4" stroke="#4ECDC4" stroke-width="2.5" fill="none"/></svg>
+      </div>
+      <div class="flex flex-col lg:flex-row gap-8 items-start">
+        <div class="polaroid mx-auto lg:mx-0 flex-shrink-0" style="transform: rotate(-3deg);">
+          <div class="w-48 h-48 md:w-56 md:h-56 rounded-sm overflow-hidden flex items-center justify-center" style="background: linear-gradient(135deg, #FFB347, #FF6B6B, #A78BFA);">
+            <img src="yasmina.jpeg" alt="Yasmin Khalil - مصممة جرافيك ومحركة صور، شخصية مبدعة ترتدي نظارة وتبتسم" class="w-full h-full object-cover" loading="lazy">
+          </div>
+          <p class="text-center mt-2 text-sm" style="font-family:'Caveat',cursive; color:#888;">that's me! →</p>
+        </div>
+        <div class="flex-1 space-y-5">
+          <div class="sticky-note p-5 rounded-sm max-w-lg" style="background:#fff8b5; transform:rotate(-1deg);"><p id="about-text" class="text-lg leading-relaxed" style="font-family:'Kalam',cursive; color:#444;">I'm Yasmin, a passionate Graphic Designer focused on creating visually compelling designs that communicate ideas clearly and creatively.
+With a strong eye for detail and aesthetics, I specialize in social media design, branding visuals, and digital content that captures attention and drives engagement.
+I combine creativity with strategy to deliver designs that are not only beautiful, but effective.   . 🚀</p></div>
+          <div class="sticky-note p-5 rounded-sm max-w-md" style="background:#c8f7c5; transform:rotate(1.5deg);"><p class="text-base" style="font-family:'Kalam',cursive; color:#444;"><span class="highlight-pink">5+ years</span> of experience crafting brands, illustrations, and digital experiences that make people smile 😊</p></div>
+          <div class="mt-4"><p class="text-sm mb-3" style="font-family:'Caveat',cursive; color:#888; font-size:18px;">My creative toolkit: ↓</p><div class="flex flex-wrap gap-2"><span class="sketchy-border px-3 py-1 text-sm" style="background:#ffe0ec;">Brand Identity</span><span class="sketchy-border px-3 py-1 text-sm" style="background:#d4f0ff;">Illustration</span><span class="sketchy-border px-3 py-1 text-sm" style="background:#e8dff5;">UI/UX Design</span><span class="sketchy-border px-3 py-1 text-sm" style="background:#fff3cd;">Typography</span><span class="sketchy-border px-3 py-1 text-sm" style="background:#c8f7c5;">Motion Graphics</span><span class="sketchy-border px-3 py-1 text-sm" style="background:#ffd6cc;">Print Design</span></div></div>
+          <svg width="120" height="50" viewbox="0 0 120 50" class="mt-2 opacity-40"><path d="M5 40 Q30 5 60 25 Q90 45 110 10" stroke="#FF6B6B" stroke-width="2" fill="none" stroke-dasharray="4,3"/><path d="M105 5 L112 12 L103 14" stroke="#FF6B6B" stroke-width="2" fill="none"/></svg>
+        </div>
+      </div>
+      <div class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl">
+        <div class="text-center p-4 rounded-lg" style="background:rgba(78,205,196,0.12); border:2px dashed #4ECDC4;"><div class="text-3xl mb-1">☕</div><div class="text-2xl font-bold" style="font-family:'Caveat',cursive; color:#333;">342</div><div class="text-xs" style="color:#888;">Cups of Coffee</div></div>
+        <div class="text-center p-4 rounded-lg" style="background:rgba(255,107,107,0.12); border:2px dashed #FF6B6B;"><div class="text-3xl mb-1">🎨</div><div class="text-2xl font-bold" style="font-family:'Caveat',cursive; color:#333;">86</div><div class="text-xs" style="color:#888;">Projects Done</div></div>
+        <div class="text-center p-4 rounded-lg" style="background:rgba(167,139,250,0.12); border:2px dashed #A78BFA;"><div class="text-3xl mb-1">😄</div><div class="text-2xl font-bold" style="font-family:'Caveat',cursive; color:#333;">50+</div><div class="text-xs" style="color:#888;">Happy Clients</div></div>
+        <div class="text-center p-4 rounded-lg" style="background:rgba(255,179,71,0.12); border:2px dashed #FFB347;"><div class="text-3xl mb-1">🏆</div><div class="text-2xl font-bold" style="font-family:'Caveat',cursive; color:#333;">12</div><div class="text-xs" style="color:#888;">Awards Won</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK PAGE -->
+  <section id="work" class="notebook-page w-full relative" style="min-height:100%; background:#faf5ee;">
+    <div class="spiral-holes absolute inset-0 pointer-events-none"></div>
+    <div class="margin-line py-12 md:py-16 pr-4 md:pr-12 paper-grid">
+      <div class="mb-8 fade-in"><span class="text-xs tracking-widest uppercase" style="color:#aaa; font-family:'Kalam',cursive;">Page 02</span>
+        <h2 class="text-4xl md:text-5xl font-bold" style="font-family:'Caveat',cursive; color:#333;"><span class="highlight-pink">My Work</span> 🖼️</h2>
+        <p class="mt-1 text-base" style="font-family:'Kalam',cursive; color:#888;">A scrapbook of my favorite projects ✂️</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl">
+        <!-- Project 1 - Visual Identity -->
+      <div class="scrapbook-item tape" style="transform:rotate(-2deg);">
+       <div class="bg-white p-3 paper-shadow rounded-sm relative page-curl">
+        <div class="w-full h-40 rounded-sm overflow-hidden flex items-center justify-center" style="background: linear-gradient(135deg, #FF6B6B, #FFB347);">
+         <img src="Artboard 5.png" alt="مشروع Bloom Botanicals - هوية بصرية لعلامة تجارية للعناية بالبشرة العضوية، تصميم زهور وألوان طبيعية" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <div class="mt-3"><h3 class="text-xl font-bold" style="font-family:'Caveat',cursive; color:#333;">Visual Identity</h3><p class="text-sm" style="font-family:'Kalam',cursive; color:#888;">This image shows a collection of professional items including business cards, a clothing hang tag, a pen, and fabric samples, all featuring the "MARKA" logo. It uses a consistent minimalist aesthetic with earthy tones</p><div class="flex gap-1 mt-2"><span class="text-xs px-2 py-0.5 rounded-full" style="background:#ffe0ec; color:#c44569;">Branding</span><span class="text-xs px-2 py-0.5 rounded-full" style="background:#d4f0ff; color:#2d8bc9;">Packaging</span></div></div>
+        <div class="absolute -bottom-3 -right-2 px-2 py-1 rounded" style="background:#fff8b5; transform:rotate(5deg); font-family:'Caveat',cursive; font-size:12px; color:#888;">fav project! ★</div>
+       </div>
+      </div>
+      <!-- Project 2 - Brand Collateral -->
+      <div class="scrapbook-item tape-left" style="transform:rotate(1.5deg);">
+       <div class="bg-white p-3 paper-shadow rounded-sm relative">
+        <div class="w-full h-40 rounded-sm overflow-hidden flex items-center justify-center" style="background: linear-gradient(135deg, #4ECDC4, #44B09E);">
+         <img src="image.png" alt="مشروع WaveForm Festival - سلسلة ملصقات لمهرجان موسيقي، تصميم إيقاعي بألوان زاهية وموسيقى" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <div class="mt-3"><h3 class="text-xl font-bold" style="font-family:'Caveat',cursive; color:#333;">Brand Collateral</h3><p class="text-sm" style="font-family:'Kalam',cursive; color:#888;">This graphic displays various bakery-related items like a paper bag, a bread loaf with a sleeve, coffee cups, boxes, and a menu card, all branded with the "CRUST" logo.</p><div class="flex gap-1 mt-2"><span class="text-xs px-2 py-0.5 rounded-full" style="background:#e8dff5; color:#7c3aed;">Poster</span><span class="text-xs px-2 py-0.5 rounded-full" style="background:#fff3cd; color:#b8860b;">Illustration</span></div></div>
+       </div>
+      </div>
+      <!-- Project 3 - Invitation Design -->
+      <div class="scrapbook-item tape-right" style="transform:rotate(-1deg);">
+       <div class="bg-white p-3 paper-shadow rounded-sm relative page-curl">
+        <div class="w-full h-40 rounded-sm overflow-hidden flex items-center justify-center" style="background: linear-gradient(135deg, #edeaf7, #edeaf7);">
+         <img src="image copy.png" alt="مشروع Mindful App - تصميم واجهة مستخدم لتطبيق تأمل، شاشات موبايل هادئة وبسيطة" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <div class="mt-3"><h3 class="text-xl font-bold" style="font-family:'Caveat',cursive; color:#333;">Invitation Design</h3><p class="text-sm" style="font-family:'Kalam',cursive; color:#888;">This is a formal invitation for a "Gala Dinner" featuring elegant decorative borders, classical typography, and event details like date, time, and venue.</p><div class="flex gap-1 mt-2"><span class="text-xs px-2 py-0.5 rounded-full" style="background:#d4f0ff; color:#2d8bc9;">UI/UX</span><span class="text-xs px-2 py-0.5 rounded-full" style="background:#c8f7c5; color:#2d8b4e;">Mobile</span></div></div>
+       </div>
+      </div>
+      <!-- Project 4 - Product Packaging -->
+      <div class="scrapbook-item tape" style="transform:rotate(2deg);">
+       <div class="bg-white p-3 paper-shadow rounded-sm relative">
+        <div class="w-full h-40 rounded-sm overflow-hidden flex items-center justify-center" style="background: linear-gradient(135deg, #FFB347, #FF6B6B);">
+         <img src="image copy 2.png" alt="مشروع Bella Cucina - هوية بصرية وقائمة طعام لمطعم إيطالي، تصميم مستوحى من المطبخ الإيطالي" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <div class="mt-3"><h3 class="text-xl font-bold" style="font-family:'Caveat',cursive; color:#333;">Product Packaging</h3><p class="text-sm" style="font-family:'Kalam',cursive; color:#ccc2c2;">A high-contrast illustration of a paper bag covered in a botanical pattern of daisies and lavender. It includes a black rectangular space intended for a label or logo.</p><div class="flex gap-1 mt-2"><span class="text-xs px-2 py-0.5 rounded-full" style="background:#ffd6cc; color:#c44569;">Print</span><span class="text-xs px-2 py-0.5 rounded-full" style="background:#ffe0ec; color:#c44569;">Branding</span></div></div>
+        <div class="absolute -top-4 -left-2 px-2 py-1 rounded" style="background:#c8f7c5; transform:rotate(-6deg); font-family:'Caveat',cursive; font-size:12px; color:#555;">award winner 🏆</div>
+       </div>
+      </div>
+      <!-- Project 5 - Marketing Graphic Design -->
+      <div class="scrapbook-item tape-left" style="transform:rotate(-1.5deg);">
+       <div class="bg-white p-3 paper-shadow rounded-sm relative page-curl">
+        <div class="w-full h-40 rounded-sm overflow-hidden flex items-center justify-center" style="background: linear-gradient(135deg, #F472B6, #EC4899);">
+         <img src="image copy 3.png" alt="مشروع Luxe Fashion - حملة بصرية لوسائل التواصل الاجتماعي لعلامة أزياء، تصاميم عصرية وأنيقة" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <div class="mt-3"><h3 class="text-xl font-bold" style="font-family:'Caveat',cursive; color:#333;">Marketing Graphic Design</h3><p class="text-sm" style="font-family:'Kalam',cursive; color:#888;">A bold, appetizing close-up of a veggie burger with the catchy slogan "CAN'T BELIEVE IT'S NOT MEAT." The style is high-impact and commercial..</p><div class="flex gap-1 mt-2"><span class="text-xs px-2 py-0.5 rounded-full" style="background:#ffe0ec; color:#c44569;">Social</span><span class="text-xs px-2 py-0.5 rounded-full" style="background:#e8dff5; color:#7c3aed;">Campaign</span></div></div>
+       </div>
+      </div>
+      <div class="scrapbook-item flex items-center justify-center" style="transform:rotate(1deg);">
+  <a href="portfolio-gallery.html"
+     class="sticky-note p-6 rounded-sm text-center hover:scale-105 transition-all"
+     style="background:#fff8b5; text-decoration:none;">
+    <div class="text-4xl mb-2">📂</div>
+    <p class="text-xl font-bold" style="font-family:'Caveat',cursive; color:#555;">
+      More Projects
+    </p>
+    <p class="text-sm mt-1" style="font-family:'Kalam',cursive; color:#999;">
+      View Full Portfolio →
+    </p>
+  </a>
+</div>
+
+  <!-- SERVICES PAGE - هيكل نظيف بدون تكرار -->
+  <section id="services" class="notebook-page w-full relative paper-bg" style="min-height:100%;">
+    <div class="spiral-holes absolute inset-0 pointer-events-none"></div>
+    <div class="margin-line notebook-lines-blue py-12 md:py-16 pr-4 md:pr-12">
+      <div class="fade-in"><span class="text-xs tracking-widest uppercase" style="color:#aaa;">Page 03</span>
+        <h2 class="text-4xl md:text-5xl font-bold" style="font-family:'Caveat',cursive;"><span class="highlight-green">Services</span> ✨</h2>
+        <p class="mt-1 text-base">What I offer with passion & professionalism</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mt-8">
+        <div class="service-card p-5 relative" style="border-color:#FF6B6B;"><div class="sticker w-14 h-14 mb-3 bg-rose-100">📱</div><h3 class="text-2xl font-bold">Social Media Design</h3><p class="text-sm">Posts, animated stories, thumbnails, Canva templates.</p><div class="mt-2 flex gap-1"><span class="sketchy-border px-2 text-xs">Posts</span><span class="sketchy-border px-2 text-xs">Stories</span><span class="sketchy-border px-2 text-xs">Thumbnails</span></div></div>
+        <div class="service-card p-5 relative" style="border-color:#4ECDC4;"><div class="sticker w-14 h-14 mb-3 bg-cyan-100">🎬</div><h3 class="text-2xl font-bold">Motion Graphics & Video</h3><p class="text-sm">Explainer videos, Reels, animated infographics, intros.</p><div class="mt-2 flex gap-1"><span class="sketchy-border px-2 text-xs">Explainer</span><span class="sketchy-border px-2 text-xs">Reels</span><span class="sketchy-border px-2 text-xs">Infographics</span></div></div>
+        <div class="service-card p-5 relative" style="border-color:#FFB347;"><div class="sticker w-14 h-14 mb-3 bg-amber-100">📊</div><h3 class="text-2xl font-bold">Presentations & Docs</h3><p class="text-sm">Pitch decks, e-books, digital catalogs, web banners.</p><div class="mt-2 flex gap-1"><span class="sketchy-border px-2 text-xs">Pitch Decks</span><span class="sketchy-border px-2 text-xs">E-books</span><span class="sketchy-border px-2 text-xs">Catalogs</span></div></div>
+        <div class="service-card p-5 relative" style="border-color:#A78BFA;"><div class="sticker w-14 h-14 mb-3 bg-purple-100">🏷️</div><h3 class="text-2xl font-bold">Branding & Identity</h3><p class="text-sm">Logo design, logo animation, full visual identity, guidelines.</p><div class="mt-2 flex gap-1"><span class="sketchy-border px-2 text-xs">Logo</span><span class="sketchy-border px-2 text-xs">Guidelines</span><span class="sketchy-border px-2 text-xs">Stationery</span></div></div>
+        <div class="service-card p-5 relative" style="border-color:#F472B6;"><div class="sticker w-14 h-14 mb-3 bg-pink-100">🖨️</div><h3 class="text-2xl font-bold">Print & Packaging</h3><p class="text-sm">Packaging, labels, menus, brochures, billboards.</p><div class="mt-2 flex gap-1"><span class="sketchy-border px-2 text-xs">Packaging</span><span class="sketchy-border px-2 text-xs">Flyers</span><span class="sketchy-border px-2 text-xs">Billboards</span></div></div>
+        <div class="service-card p-5 relative" style="border-color:#8B5CF6;"><div class="sticker w-14 h-14 mb-3 bg-indigo-100">🎉</div><h3 class="text-2xl font-bold">Events & Invitations</h3><p class="text-sm">Animated wedding invites, digital/print invites, event branding.</p><div class="mt-2 flex gap-1"><span class="sketchy-border px-2 text-xs">Invitations</span><span class="sketchy-border px-2 text-xs">Event Branding</span><span class="sketchy-border px-2 text-xs">Filters</span></div></div>
+      </div>
+      <div class="mt-10 max-w-2xl"><div class="sticky-note p-6 rounded-sm" style="background:#fff8b5;"><h3 class="text-xl font-bold mb-3">📋 My Process:</h3><div class="flex flex-wrap items-center gap-2"><span class="sketchy-border px-3 py-1 bg-rose-100">1. Discovery 🔍</span><span>→</span><span class="sketchy-border px-3 py-1 bg-cyan-100">2. Concept 💭</span><span>→</span><span class="sketchy-border px-3 py-1 bg-emerald-100">3. Create ✨</span><span>→</span><span class="sketchy-border px-3 py-1 bg-purple-100">4. Deliver 🎁</span></div></div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT PAGE -->
+  <section id="contact" class="notebook-page w-full relative paper-bg" style="min-height:100%;">
+    <div class="spiral-holes absolute inset-0 pointer-events-none"></div>
+    <div class="margin-line notebook-lines py-12 md:py-16 pr-4 md:pr-12">
+      <div class="mb-8 fade-in"><span class="text-xs tracking-widest uppercase" style="color:#aaa;">Page 04</span><h2 class="text-4xl md:text-5xl font-bold" style="font-family:'Caveat',cursive;"><span class="doodle-underline">Say Hello!</span> 💌</h2><p class="mt-2 text-base">Drop me a note — let's make something awesome together!</p></div>
+      <div class="flex flex-col lg:flex-row gap-8 max-w-4xl">
+        <div class="flex-1"><div class="bg-white p-6 md:p-8 paper-shadow rounded-sm relative" style="border:2px solid #e0d5c5;"><div class="absolute -top-3 left-8 w-20 h-5 rounded-sm" style="background:rgba(200,247,197,0.8); transform:rotate(2deg);"></div>
+          <form id="contact-form" action="https://formspree.io/f/xnjwjneg" method="POST" data-fs="true" class="space-y-5">
+            <input type="hidden" name="_subject" value="New message from Yasmin's Portfolio">
+            <div><label class="block text-sm mb-1" style="font-family:'Caveat',cursive; font-size:18px;">Your Name ✍️</label><input type="text" name="name" placeholder="Jane Doe" required data-fs-field="name" class="w-full px-3 py-2 rounded-sm outline-none focus:ring-2 focus:ring-pink-300" style="border:2px dashed #ddd; background:#fefcf8; font-family:'Kalam',cursive;"></div>
+            <div><label class="block text-sm mb-1" style="font-family:'Caveat',cursive; font-size:18px;">Your Email 📧</label><input type="email" name="email" placeholder="jane@email.com" required data-fs-field="email" class="w-full px-3 py-2 rounded-sm outline-none focus:ring-2 focus:ring-pink-300" style="border:2px dashed #ddd; background:#fefcf8; font-family:'Kalam',cursive;"></div>
+            <div><label class="block text-sm mb-1" style="font-family:'Caveat',cursive; font-size:18px;">Your Message 💬</label><textarea name="message" rows="4" placeholder="Tell me about your project..." required data-fs-field="message" class="w-full px-3 py-2 rounded-sm outline-none focus:ring-2 focus:ring-pink-300 resize-none" style="border:2px dashed #ddd; background:#fefcf8; font-family:'Kalam',cursive;"></textarea></div>
+            <button type="submit" id="send-btn" class="w-full py-3 text-white text-lg font-bold rounded-sm transition-all hover:scale-[1.02]" style="font-family:'Caveat',cursive; background:linear-gradient(135deg,#FF6B6B,#ee5a6f); border-radius:255px 15px 225px 15px/15px 225px 15px 255px; font-size:22px;"> Send it! ✈️ </button>
+            <div data-fs-success class="hidden text-center py-4 mt-2 bg-green-100 rounded-md"><div class="text-3xl">🎉</div><p class="text-lg font-bold text-green-800">Message Sent!</p><p class="text-sm">Thanks! I'll get back to you soon ♡</p></div>
+            <div data-fs-error class="hidden text-center py-4 mt-2 bg-red-100 rounded-md"><p class="text-red-800">Oops! Something went wrong. Please try again.</p></div>
+          </form>
+        </div></div>
+        <div class="lg:w-64 space-y-5">
+          <div class="sticky-note p-4 rounded-sm" style="background:#d4f0ff; transform:rotate(2deg);"><p class="text-sm" style="font-family:'Caveat',cursive; font-size:16px;">📧 Email me:</p><p id="contact-email-display" class="text-base font-bold" style="font-family:'Kalam',cursive;">yasminmahmoudkhalil@gmail.com</p></div>
+          <div class="sticky-note p-4 rounded-sm" style="background:#fff8b5; transform:rotate(-1.5deg);"><p class="text-sm" style="font-family:'Caveat',cursive; font-size:16px;">📍 Based in:</p><p class="text-base font-bold" style="font-family:'Kalam',cursive;">Cairo / Worldwide</p></div>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="http://www.linkedin.com/in/yasmin-mahmoudkhalil" class="sticker w-12 h-12 transition-transform hover:scale-110" style="background:#ffe0ec;" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i data-lucide="linkedin" style="width:20px; height:20px; color:#c44569;"></i></a>
+            <a href="#" class="sticker w-12 h-12 transition-transform hover:scale-110" style="background:#d4f0ff;" aria-label="Instagram"><i data-lucide="instagram" style="width:20px; height:20px; color:#2d8bc9;"></i></a>
+            <a href="#" class="sticker w-12 h-12 transition-transform hover:scale-110" style="background:#e8dff5;" aria-label="Twitter"><i data-lucide="twitter" style="width:20px; height:20px; color:#7c3aed;"></i></a>
+            <a href="#" class="sticker w-12 h-12 transition-transform hover:scale-110" style="background:#c8f7c5;" aria-label="Dribbble"><i data-lucide="dribbble" style="width:20px; height:20px; color:#2d8b4e;"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="mt-16 text-center pb-8"><svg width="200" height="10" viewbox="0 0 200 10" class="mx-auto mb-3"><path d="M5 5 Q50 1 100 5 Q150 9 195 5" stroke="#ddd" stroke-width="1.5" fill="none"/></svg><p class="text-sm" style="font-family:'Caveat',cursive;">Made with ♡ &amp; lots of ☕ by <span id="footer-name" style="color:#FF6B6B;">Yasmin Khalil</span> — 2025</p></div>
+    </div>
+  </section>
+</div>
+<script>
+const defaultConfig = {
+  designer_name: 'Yasmin Khalil',
+  tagline: 'Graphic & Motion Graphic Designer',
+  about_text: "I'm Yasmin, a passionate graphic and motion graphic designer who creates bold, clean, and impactful designs that tell stories and elevate brands. 🚀",
+  contact_email: 'yasminmahmoudkhalil@gmail.com',
+  background_color: '#e8ddd0',
+  surface_color: '#faf5ee',
+  text_color: '#333333',
+  primary_action_color: '#FF6B6B',
+  secondary_action_color: '#4ECDC4',
+  font_family: 'Patrick Hand',
+  font_size: 16
+};
+function applyConfig(config) { if(config.contact_email) document.getElementById('contact-email-display')?.innerText = config.contact_email; }
+window.elementSdk?.init({ defaultConfig, onConfigChange: async (config) => applyConfig(config), mapToCapabilities: (config) => ({ recolorables: [], borderables: [], fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: v => { config.font_family = v; window.elementSdk?.setConfig({ font_family: v }); } }, fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: v => { config.font_size = v; window.elementSdk?.setConfig({ font_size: v }); } } }), mapToEditPanelValues: (config) => new Map([['designer_name', config.designer_name || defaultConfig.designer_name], ['tagline', config.tagline || defaultConfig.tagline], ['about_text', config.about_text || defaultConfig.about_text], ['contact_email', config.contact_email || defaultConfig.contact_email]]) });
+function scrollToSection(id) { document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); }
+const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.querySelectorAll('.fade-in').forEach((el, i) => { el.style.animationDelay = `${i * 0.15}s`; el.style.opacity = '1'; }); } }); }, { threshold: 0.15 });
+document.querySelectorAll('.notebook-page').forEach(page => observer.observe(page));
+if(window.lucide) lucide.createIcons();
+document.getElementById('contact-email-display') && (document.getElementById('contact-email-display').innerText = 'yasminmahmoudkhalil@gmail.com');
+</script>
+</body>
+</html>
